@@ -1,0 +1,48 @@
+COAL Project Notes:
+
+Assembly Folder:
+
+encrypt_byte.asm:
+
+Our program uses:
+- a0 for the plaintext byte and the returned ciphertext.
+- a1 for the master key.
+- t0 and t1 for the left and right nibbles.
+- t2 for the round counter.
+- t4 for the current round key.
+- t5 for the S-box address.
+- t6 for intermediate calculations.
+
+
+Important Commands to Run the Program:
+ cd "E:\University Projects\3rd Semester\COAL\Educational Data Transmission and Cryptanalysis Toolkit Using RISC-V Assembly"
+Description: Run in terminal to reach my project directory..
+Note: These are basically commands to run the files in assembly folder using python in VS code terminal.
+python Python/rars_bridge.py Assembly/bruteforce_key_search.asm... ( Run in VS code make sure the directory is correct.)
+python Python/rars_bridge.py Assembly/decrypt_message.asm
+
+java -jar RARS/rars1_6.jar nc me Assembly/file_io_test.asm
+Description: This is command to check whether our text file is connected successfully or not. It should display file content.
+
+Terminal 1 — Start the receiver:
+python Python/server.py
+
+Terminal 2 — Start the sender:
+python Python/client.py
+
+
+TCP
+TCP (Transmission Control Protocol) communication is a standard method computers use to send data across a network (like the internet) reliably, completely, and in the exact right order.
+
+Think of TCP like sending a registered package with delivery confirmation: before sending anything, both sides confirm they are ready; every piece is numbered so nothing gets lost or scrambled; and the receiver sends back receipts confirming everything arrived intact.
+
+How TCP Communication Works (3 Phases)
+1. Connection Setup: The 3-Way Handshake
+Before sending actual data, the sender (client) and receiver (server) introduce themselves in three steps:
+
+SYN (Synchronize): Client sends a message: "Hi, I want to connect. Let's start counting packets at number 100."
+
+SYN-ACK (Synchronize-Acknowledge): Server replies: "I hear you! I'm ready, and I'll start my count at 500."
+
+ACK (Acknowledge): Client replies: "Got it! Connection established."
+UDP (User Datagram Protocol)
